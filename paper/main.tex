@@ -60,7 +60,7 @@ We establish a sharp characterization of power-law Fourier decay for Hölder Gib
 
 Developing a purely non-Archimedean engine combining twisted nonlinearity coboundary rigidity, exact zero-remainder ultrametric linearization, $q^{-m/2}$-subdivided quadratic-curving absorption, and an asymmetric $L^2$-flattening multilinear exponential-sum estimate over $\OK/\varpi^m\OK$, we prove that for any mixing $K$-analytic expanding Markov IFS not locally $\Can$-conjugate to an affine IFS, the following are equivalent for every Hölder Gibbs measure $\mu$: (1) power-law $K$-Fourier decay $|\widehat{\mu}(\xi)| \le C |\xi|_K^{-\delta}$; (2) the Rajchman property $\widehat{\mu}(\xi) \to 0$; and (3) no nonempty open subset of the attractor $J$ lies in a proper affine $\Qp$-hyperplane $x_0 + H \subsetneq K$. In particular, for $[K:\Qp] \ge 3$, curved proper-subfield curves $\gamma(\Qp) \subset x_0 + H$ produce a new obstruction absent over $\CC/\RR$, whereas $\Qp$-linearly non-degenerate Möbius circles retain full $K$-Fourier decay.
 
-For hyperbolic rational maps $f \in K(z)$ of degree $d \ge 2$ with compact infinite Cantor Julia set $J_f \subset K$, a short Poincaré commutator-translation rigidity argument eliminates local $\Can$-affine conjugacy unconditionally (including wildly ramified cases $p \mid d$). Hence every Hölder Gibbs measure (in particular the Brolin--Lyubich equilibrium measure) has power-law Fourier decay unconditionally over $\Qp$ and satisfies the exact $\Qp$-hyperplane dichotomy over arbitrary $K/\Qp$. As applications, we derive an exact $O(n^d)$ ultrametric Davenport--Erdős--LeVeque Fourier-$\ell^1$ criterion yielding $\mu$-a.e.\ base-$p$ normality, together with local-field Tomas--Stein $L^2(\mu)$ Fourier restriction, ultrametric Taibleson--Lipschitz regularity $\Lambda_{m\delta - 1}(K)$ of self-convolutions, and Steinhaus interiors. Four core algebraic and finite-harmonic-analysis engines are machine-verified in Lean 4.36.0 with zero \texttt{sorry} and standard axioms only, and all positive and negative regimes are illustrated in Appendix~\ref{app:numerics} by exact Hensel-lifted FFT computations.
+For hyperbolic rational maps $f \in K(z)$ of degree $d \ge 2$ with compact infinite Cantor Julia set $J_f \subset K$, a short Poincaré commutator-translation rigidity argument eliminates local $\Can$-affine conjugacy unconditionally (including wildly ramified cases $p \mid d$). Hence every Hölder Gibbs measure (in particular the Brolin--Lyubich equilibrium measure) has power-law Fourier decay unconditionally over $\Qp$ and satisfies the exact $\Qp$-hyperplane dichotomy over arbitrary $K/\Qp$. As applications, we derive an exact $O(n^d)$ ultrametric Davenport--Erdős--LeVeque Fourier-$\ell^1$ criterion yielding $\mu$-a.e.\ base-$p$ normality, together with local-field Tomas--Stein $L^2(\mu)$ Fourier restriction, ultrametric Taibleson--Lipschitz regularity $\Lambda_{m\delta - 1}(K)$ of self-convolutions, and Steinhaus interiors. Four core algebraic and finite-harmonic-analysis engines---plus an end-to-end measure-theoretic proof of Theorem~\ref{thm:normality}(a) on $\Zp$---are machine-verified in Lean 4.36.0 (66 audited theorems, zero \texttt{sorry}, standard axioms only), and all positive and negative regimes are illustrated in Appendix~\ref{app:numerics} by exact Hensel-lifted FFT computations.
 \end{abstract}
 
 \maketitle
@@ -70,7 +70,7 @@ For hyperbolic rational maps $f \in K(z)$ of degree $d \ge 2$ with compact infin
 \subsection{Background and the Non-Archimedean Obstruction to Dolgopyat's Method}
 Over the past decade, Fourier decay for fractal measures invariant under nonlinear expanding maps has undergone a major transformation in the Archimedean setting ($\RR$ and $\CC$). Building on Bourgain's discretized sum-product theorem \cite{Bou10} and Bourgain--Dyatlov \cite{BD17}, polynomial Fourier decay for Gibbs measures of nonlinear expanding $C^\omega$ maps and self-conformal sets has been established via two complementary paradigms: sum-product and $L^2$-flattening mechanisms \cite{LS20,BS23,SS24,BKS24,BB25}, and Dolgopyat-type spectral-gap transfer operators \cite{Lec23,ARHW20,ARHW22,ARHW26b,ARHW26a}. In particular, Leclerc \cite{Lec23} proved that hyperbolic rational maps $f \in \CC(z)$ with Cantor Julia sets have positive Fourier dimension unless $J_f$ lies in a circle or line, and Sahlsten--Stevens \cite{SS24} and Algom--Rodriguez Hertz--Wang \cite{ARHW26a,ARHW26b} obtained sharp polynomial decay for real and planar $C^\omega$ expanding systems.
 
-In sharp contrast, harmonic analysis of nonlinear dynamical measures over non-Archimedean local fields $K/\Qp$ has remained largely open. While non-Archimedean rational dynamics \cite{Hsi00,RL03,FRL06,FRL10,Ben19} and $p$-adic discretized sum-product phenomena \cite{SG20,dS24,She26} are highly developed---and $p$-adic Riesz products have recently been studied \cite{LL26}---no general theorem has established power-law Fourier decay for nonlinear expanding $K$-analytic IFS or hyperbolic rational maps over $\Qp$ or its finite extensions $K/\Qp$.
+In sharp contrast, harmonic analysis of nonlinear dynamical measures over non-Archimedean local fields $K/\Qp$ has remained largely open. While non-Archimedean rational dynamics \cite{Hsi00,RL03,FRL06,FRL10,Ben19}, local-field Fourier restriction for Salem sets \cite{Pap10,FH20}, and $\mathfrak{p}$-adic discretized sum-product phenomena \cite{SG20,dS24,She26} are highly developed---and $p$-adic Riesz products have recently been studied \cite{LL26}---no general theorem has established power-law Fourier decay for nonlinear expanding $K$-analytic IFS or hyperbolic rational maps over $\Qp$ or its finite extensions $K/\Qp$.
 
 There is a structural reason why real and complex Dolgopyat arguments do not transfer directly to $K/\Qp$. Consider the hyperbolic quadratic polynomial
 \[
@@ -142,7 +142,7 @@ Let $K/\Qp$ be any finite extension and let $\Phi$ be a mixing finite $K$-analyt
 \end{enumerate}
 \end{theorem}
 
-Next, we specialize to rational dynamics. A rational map $f \in K(z)$ of degree $d \ge 2$ is \emph{hyperbolic on a compact infinite Cantor Julia set $J_f \subset K$} if $J_f = J_{\mathrm{Berk}}(f) \subset K$ is a compact infinite subset of the classical projective line $\PP^1(K) \setminus \{\infty\}$ (hence $J_f$ contains no critical points of $f$ and $f$ is uniformly expanding on $J_f$ with respect to the $K$-adic metric; see \cite{RL03,FRL10,Ben19}). In this setting $f|_{J_f}$ is topologically exact (hence mixing) and admits a finite Markov partition of disjoint closed balls whose inverse branches form a mixing $K$-analytic expanding Markov IFS.
+Next, we specialize to rational dynamics. A rational map $f \in K(z)$ of degree $d \ge 2$ is \emph{hyperbolic on a compact infinite Cantor Julia set $J_f \subset K$} if $J_f = J_{\mathrm{Berk}}(f) \subset K$ is a compact infinite subset of the classical projective line $\PP^1(K) \setminus \{\infty\}$ (i.e., $f$ belongs to the totally split Cantor hyperbolic locus, excluding maps whose Berkovich Julia set contains Type~II/III points; hence $J_f$ contains no critical points of $f$ and $f$ is uniformly expanding on $J_f$ with respect to the $K$-adic metric; see \cite{RL03,FRL10,Ben19}). In this setting $f|_{J_f}$ is topologically exact (hence mixing) and admits a finite Markov partition of disjoint closed balls whose inverse branches form a mixing $K$-analytic expanding Markov IFS satisfying SSC. (Extending Theorem~\ref{thm:main} to overlapping non-Archimedean IFS---analogous to the Archimedean advances \cite{BS23,ARHW26a}---remains an interesting direction for future work.)
 
 \begin{theorem}[Hyperbolic Rational Maps over $K/\Qp$]\label{thm:rational}
 Let $K/\Qp$ be a finite extension and let $f \in K(z)$ be a rational map of degree $d \ge 2$ that is hyperbolic on its compact infinite Cantor Julia set $J_f = J_{\mathrm{Berk}}(f) \subset K$. Let $\mu$ be any Hölder Gibbs measure on $J_f$ \textup{(}in particular, the Brolin--Lyubich equilibrium measure $\mu_f$ of maximal entropy $\log d$\textup{)}.
@@ -167,20 +167,20 @@ Let $K/\Qp$ be a finite extension of degree $d$ and let $\mu$ be any Borel proba
 \end{enumerate}
 \end{theorem}
 
-\begin{theorem}[Local-Field Tomas--Stein Restriction, Self-Convolutions, and Steinhaus Interior]\label{thm:restriction}
-Let $\mu$ be a compactly supported Borel probability measure on $K$ satisfying the Frostman condition $\mu(B(x, r)) \le C_s r^s$ for some $s \in (0, 1]$ and power-law Fourier decay $|\widehat{\mu}(\xi)| \le C_\delta |\xi|_K^{-\delta}$ for some $\delta \in (0, 1]$. \textup{(}Automatically $s \ge \delta$, since $\mu$ has finite $s'$-energy for $s' < \delta$.\textup{)} Then:
+\begin{corollary}[Local-Field Tomas--Stein Restriction, Self-Convolutions, and Steinhaus Interior]\label{cor:restriction}
+Let $\mu$ be a compactly supported Borel probability measure on $K$ satisfying the Frostman condition $\mu(B(x, r)) \le C_s r^s$ for some $s \in (0, 1]$ and power-law Fourier decay $|\widehat{\mu}(\xi)| \le C_\delta |\xi|_K^{-\delta}$ for some $\delta \in (0, 1]$ \textup{(}in particular, any measure covered by Theorems~\ref{thm:main}--\ref{thm:rational}; automatically $s \ge \delta$\textup{)}. Then:
 \begin{enumerate}[label=\textup{(\alph*)}]
-  \item \textup{(Tomas--Stein Fourier restriction)} Setting
+  \item \textup{(Tomas--Stein Fourier restriction, cf.\ \cite{Moc00,Pap10,BS11,FH20})} Setting
   \[
     p_0 := \frac{2(1 - s + \delta)}{2(1 - s) + \delta}, \qquad p_0' = 2 + \frac{2(1 - s)}{\delta},
   \]
-  the Fourier restriction inequality $\|\widehat{g}\|_{L^2(\mu)} \le C_r \|g\|_{L^r(K, m_K)}$ holds for every $1 \le r \le p_0$ \textup{(}with the endpoint $r = p_0$ following from the ultrametric Bak--Seeger Lorentz interpolation\textup{)}.
+  the Fourier restriction inequality $\|\widehat{g}\|_{L^2(\mu)} \le C_r \|g\|_{L^r(K, m_K)}$ holds for every $1 \le r \le p_0$ \textup{(}with the endpoint $r = p_0$ following from ultrametric Bak--Seeger Lorentz interpolation\textup{)}.
   \item \textup{(Regularity of self-convolutions and Steinhaus interior)} For every integer $m > 1/\delta$, the $m$-fold additive self-convolution $\mu^{*m}$ is absolutely continuous with respect to $m_K$ with continuous density $h_m \in C_0(K)$ belonging to the ultrametric Hölder / Taibleson--Lipschitz space $\Lambda_{m\delta - 1}(K)$ \textup{(}i.e., $|h_m(x) - h_m(y)| \le C_m |x - y|_K^{m\delta - 1}$ for all $x, y \in K$; in particular, $h_m$ is Lipschitz whenever $m \ge 2/\delta$\textup{)}. Consequently, the $m$-fold sumset $J + \cdots + J$ contains a nonempty clopen ball for all $m > 1/\delta$.
 \end{enumerate}
-\end{theorem}
+\end{corollary}
 
 \subsection{Structure of the Paper and Verification Scope}
-Section~\ref{sec:prelim} establishes exact ultrametric local similitude, the twisted nonlinearity coboundary equivalence, and $K$-adic Montel separation. Section~\ref{sec:sumproduct} proves the asymmetric $L^2$-flattening multilinear exponential-sum theorem over $\OK/\varpi^m\OK$. Section~\ref{sec:main-proof} proves Theorems~\ref{thm:main} and \ref{thm:dichotomy}. Section~\ref{sec:rational} proves Theorem~\ref{thm:rational} via Poincaré commutator-translation rigidity. Section~\ref{sec:apps} proves Theorems~\ref{thm:normality} and \ref{thm:restriction}. Section~\ref{sec:lean} states the exact Lean 4.36.0 verification scope and honest verification boundary. Appendix~\ref{app:numerics} reports deterministic dual-litmus numerical computations.
+Section~\ref{sec:prelim} establishes exact ultrametric local similitude, the twisted nonlinearity coboundary equivalence, and $K$-adic Montel separation. Section~\ref{sec:sumproduct} proves the asymmetric $L^2$-flattening multilinear exponential-sum theorem over $\OK/\varpi^m\OK$. Section~\ref{sec:main-proof} proves Theorems~\ref{thm:main} and \ref{thm:dichotomy}. Section~\ref{sec:rational} proves Theorem~\ref{thm:rational} via Poincaré commutator-translation rigidity. Section~\ref{sec:apps} proves Theorem~\ref{thm:normality} and Corollary~\ref{cor:restriction}. Section~\ref{sec:lean} states the exact Lean 4.36.0 verification scope and honest verification boundary. Appendix~\ref{app:numerics} reports deterministic dual-litmus numerical computations.
 
 \section{Ultrametric Local Similitude, Twisted Coboundary, and Montel Separation}\label{sec:prelim}
 
@@ -312,7 +312,7 @@ We introduce the asymmetric flattening operator
   \mathcal{T}_\sigma(\mu) := (\sigma \boxtimes \mu) \boxplus \widetilde{(\sigma \boxtimes \mu)}.
 \]
 
-\begin{lemma}[Bounded Generation over $R_m$ from Salehi Golsefidy \cite{SG20} and de Saxcé \cite{dS24}]\label{lem:bg-k}
+\begin{lemma}[Bounded Generation over $R_m$]\label{lem:bg-k}
 For every finite extension $K/\Qp$ of degree $d$ and every $\kappa \in (0, 1)$ and $\varepsilon_1 \in (0, 1/8)$, there exist $\varepsilon_0 = \varepsilon_0(K, \kappa, \varepsilon_1) \in (0, \varepsilon_1)$ and an integer $s = s(K, \kappa, \varepsilon_1) \in \NN$ such that for all sufficiently large $m$, if $B \subseteq R_m$ contains $0$ and $1$ and satisfies the scale-$r$ non-concentration bounds
 \[
   |B \cap (a + \varpi^r R_m)| \le q^{-\kappa r} |B| \quad \text{and} \quad |B \cap \mathcal{N}_{\varpi^r}(u \OF)| \le q^{-\kappa r} |B|
@@ -321,8 +321,172 @@ for all $r \in [\varepsilon_0 m, \lfloor m/4 \rfloor]$, $a \in R_m$, $u \in R_m^
 \end{lemma}
 
 \begin{proof}
-This follows by applying the $p$-adic / local-field discretized sum-product theorem of Salehi Golsefidy \cite[Theorem~1]{SG20} (and the Guth--Katz--Zahl presentation over finite extensions $K/\Qp$ in de Saxcé \cite{dS24}) iteratively across valuation scales. Specifically, the target resolution $\varepsilon_1 \in (0, 1/8)$ fixes the input non-concentration scale $\varepsilon_0 = \varepsilon_0(K, \kappa, \varepsilon_1) < \varepsilon_1 / C(d)$ and step count $s = s(K, \kappa, \varepsilon_1)$ so that any growth obstruction before $\varpi^{\lceil \varepsilon_1 m \rceil} R_m$ forces concentration of $B$ at a scale $r \in [\varepsilon_0 m, \lfloor m/4 \rfloor]$ inside a ball or a neighborhood of a proper subring $\OF$ (or its translate/coset), which is excluded by our hypotheses. Because $0, 1 \in B$ is assumed explicitly, no auxiliary adjunction is needed.
+We give a self-contained deduction from the local-field discretized sum-product theorem of de~Saxc\'e \cite[Theorem~4]{dS24} (see also Salehi Golsefidy \cite[Theorem~1]{SG20} for a $p$-uniform local-field framework), organized into five steps.
+
+\medskip
+\noindent\emph{Step 1: Metric normalization and parameter hierarchy.}
+View $K$ as a $d$-dimensional commutative division algebra over $\Qp$ equipped with the unique multiplicative ultrametric norm extending $|\cdot|_p$ on $\Qp$, namely
+\[
+  \|x\| := |\operatorname{Nm}_{K/\Qp}(x)|_p^{1/d} = |x|_K^{1/d} = q^{-v_\varpi(x)/d}.
+\]
+Its closed unit ball is $B_K(0, 1) = \{x \in K : \|x\| \le 1\} = \OK$. For any $\rho \in (0, 1]$ and $x \in \OK$, the closed ball $B(x, \rho) = \{y \in K : \|y - x\| \le \rho\}$ equals the coset $x + \varpi^{r(\rho)} \OK$, where $r(\rho) := \lceil -d \log_q \rho \rceil \in \ZZ_{\ge 0}$ satisfies $\rho^{-d} \le q^{r(\rho)} < q \rho^{-d}$. Because distinct cosets of $\varpi^r \OK$ are pairwise disjoint, the minimal covering number $N(A, \rho)$ of any subset $A \subseteq \OK$ by closed balls of radius $\rho \in (0, 1]$ satisfies the exact identity
+\[
+  N(A, \rho) = |\pi_{\varpi^{r(\rho)}}(A)|,
+\]
+where $\pi_{\varpi^r} : \OK \to R_r = \OK / \varpi^r \OK$ is the canonical reduction modulo $\varpi^r$. In particular, at $\delta := q^{-m/d}$ we have $r(\delta) = m$ and $N(A, \delta) = |\pi_{\varpi^m}(A)|$. (Replacing closed balls by open balls shifts $r(\rho)$ by at most $1$ and $N(A, \rho)$ by at most a factor of $q$, which is absorbed below into $\delta_1^{-\varepsilon_4/4}$ for large $m$.)
+
+Set the compact interval $I := \bigl[\frac{\kappa d}{8},\; (1 - \frac{\varepsilon_1}{4}) d\bigr] \subset (0, d)$ (nonempty since $\kappa < 1$ and $\varepsilon_1 < 1/8$). For each $\sigma \in I$, de~Saxc\'e \cite[Theorem~4]{dS24} applied to $E = K$ yields constants $\varepsilon_{\mathrm{dS}}(\sigma) > 0$ and $\delta_0(\sigma) > 0$ such that for all $\delta_1 \in (0, \delta_0(\sigma)]$ and every subset $A \subseteq B_K(0, 1) = \OK$ satisfying
+\begin{enumerate}[label=\textup{(dS\arabic*)}]
+  \item $N(A, \delta_1) \le \delta_1^{-\sigma - \varepsilon_{\mathrm{dS}}(\sigma)}$,
+  \item $N(A \cap B(x, \rho), \delta_1) \le \rho^{\sigma}\,\delta_1^{-\varepsilon_{\mathrm{dS}}(\sigma)}\,N(A, \delta_1)$ for all $\rho \ge \delta_1$ and $x \in K$,
+  \item for every proper $\Qp$-subalgebra $F \subsetneq K$, there exists $a \in A$ with $d(a, F) := \inf_{z \in F} \|a - z\| \ge \delta_1^{\varepsilon_{\mathrm{dS}}(\sigma)}$,
+\end{enumerate}
+one has $N(A + AA, \delta_1) \ge \delta_1^{-\varepsilon_{\mathrm{dS}}(\sigma)} N(A, \delta_1)$. Covering the compact interval $I$ by finitely many open intervals $\bigl(\sigma^{(i)} - \frac{1}{2}\varepsilon_{\mathrm{dS}}(\sigma^{(i)}),\; \sigma^{(i)} + \frac{1}{2}\varepsilon_{\mathrm{dS}}(\sigma^{(i)})\bigr)$ ($1 \le i \le J$), define
+\[
+  \varepsilon_4 := \min\Bigl(\frac{1}{8},\; \min_{1 \le i \le J} \frac{1}{2}\varepsilon_{\mathrm{dS}}(\sigma^{(i)})\Bigr) \in (0, 1/8], \qquad
+  \delta_* := \min_{1 \le i \le J} \delta_0(\sigma^{(i)}) > 0.
+\]
+Next, define the geometric scale ladder
+\[
+  \gamma := \frac{\varepsilon_4}{4 d} \in (0, 1/32], \qquad
+  T := \left\lceil \frac{4 d}{\varepsilon_4} \right\rceil \in \NN, \qquad
+  \theta_t := \gamma^t \quad (0 \le t \le T + 1),
+\]
+and fix the input non-concentration scale $\varepsilon_0$ and single-step growth exponent $\varepsilon$ by
+\[
+  \varepsilon_0 := \min\Bigl(\frac{\varepsilon_1}{2},\; \theta_{T+1}\Bigr) \in (0, \varepsilon_1), \qquad
+  \varepsilon := \frac{1}{2}\varepsilon_4 \theta_T > 0.
+\]
+Note that $\theta_{T+1} = \gamma \theta_T = \frac{\varepsilon_4}{4 d}\theta_T \le \frac{1}{4}\varepsilon_4 \theta_T < \varepsilon$, and all constants $(\varepsilon_4, \delta_*, \gamma, T, \varepsilon_0, \varepsilon)$ depend only on $(K, \kappa, \varepsilon_1)$.
+
+\medskip
+\noindent\emph{Step 2: Two exact ultrametric fiber inequalities.}
+We record two elementary constant-$1$ inequalities valid for all nonempty subsets $A, X \subseteq \OK$ and integers $0 \le r \le m_1 \le m$:
+\begin{align}
+  |\pi_{\varpi^{m_1}}(A \cap (x + \varpi^r \OK))| \cdot |\pi_{\varpi^r}(A)| &\le |\pi_{\varpi^{m_1}}(A - A)| \qquad (\forall x \in \OK), \label{eq:bg-f1} \\
+  \frac{|\pi_{\varpi^{m_1}}(X)|}{|\pi_{\varpi^{m_1}}(A)|} &\le \frac{|\pi_{\varpi^m}(X + A - A)|}{|\pi_{\varpi^m}(A)|}. \label{eq:bg-f2}
+\end{align}
+For \eqref{eq:bg-f1}, let $F := A \cap (x + \varpi^r \OK)$ and pick $M := |\pi_{\varpi^r}(A)|$ elements $y_1, \dots, y_M \in A$ that are pairwise incongruent modulo $\varpi^r \OK$. If $y_i - z \equiv y_{i'} - z' \pmod{\varpi^{m_1}\OK}$ with $z, z' \in F$, reducing modulo $\varpi^r \OK$ (using $r \le m_1$ and $z \equiv z' \equiv x \pmod{\varpi^r \OK}$) gives $y_i \equiv y_{i'} \pmod{\varpi^r \OK}$, hence $i = i'$ and then $z \equiv z' \pmod{\varpi^{m_1}\OK}$; thus $(i, \pi_{\varpi^{m_1}}(z)) \mapsto \pi_{\varpi^{m_1}}(y_i - z)$ is injective into $\pi_{\varpi^{m_1}}(A - A)$, proving \eqref{eq:bg-f1}.
+
+For \eqref{eq:bg-f2}, pigeonholing over the fibers of the surjection $\pi_{\varpi^{m_1}} : \pi_{\varpi^m}(A) \to \pi_{\varpi^{m_1}}(A)$ produces $x_0 \in A$ whose fiber $F_0 := A \cap (x_0 + \varpi^{m_1}\OK)$ satisfies $|\pi_{\varpi^m}(F_0)| \ge |\pi_{\varpi^m}(A)| / |\pi_{\varpi^{m_1}}(A)|$. Choosing $M' := |\pi_{\varpi^{m_1}}(X)|$ elements $z_1, \dots, z_{M'} \in X$ pairwise incongruent modulo $\varpi^{m_1}\OK$, the map $(i, \pi_{\varpi^m}(y)) \mapsto \pi_{\varpi^m}(z_i + y - x_0)$ is injective from $\{1, \dots, M'\} \times \pi_{\varpi^m}(F_0)$ into $\pi_{\varpi^m}(X + A - A)$ (as $y - x_0 \in \varpi^{m_1}\OK$ preserves congruence classes modulo $\varpi^{m_1}\OK$), yielding \eqref{eq:bg-f2}.
+
+\medskip
+\noindent\emph{Step 3: Single-step sum-product growth via geometric scale pigeonholing.}
+Lift $B \subseteq R_m$ to a subset $A_0 \subseteq \OK$ containing $0$ and $1$ with $\pi_{\varpi^m}(A_0) = B$, and define the sum-product operator
+\[
+  \Phi(A) := A + A A + A - A - A \subseteq \OK.
+\]
+We claim that for all sufficiently large $m$ (depending only on $K, \kappa, \varepsilon_1$), every subset $A \subseteq \OK$ with $A_0 \subseteq A$ and $|\pi_{\varpi^m}(A)| \le q^{(1 - \varepsilon_1/4)m}$ satisfies
+\begin{equation}\label{eq:bg-growth}
+  |\pi_{\varpi^m}(\Phi(A))| > \delta^{-\varepsilon}\,|\pi_{\varpi^m}(A)| = q^{\frac{\varepsilon}{d} m}\,|\pi_{\varpi^m}(A)|.
+\end{equation}
+
+First observe that for every $r \in [\varepsilon_0 m, \lfloor m/4 \rfloor]$, summing $|B \cap (a + \varpi^r R_m)| \le q^{-\kappa r} |B|$ over the $|\pi_{\varpi^r}(B)|$ cosets of $\varpi^r R_m$ intersecting $B$ gives $|\pi_{\varpi^r}(B)| \ge q^{\kappa r}$. Since $A_0 \subseteq A$ and $\theta_{T+1} \ge \varepsilon_0$, this gives $|\pi_{\varpi^r}(A)| \ge q^{\kappa r} \ge q^{\frac{\kappa}{4} r}$ for $\lceil \theta_{T+1} m \rceil \le r \le \lfloor m/4 \rfloor$; for $\lfloor m/4 \rfloor < r \le m$, monotonicity yields $|\pi_{\varpi^r}(A)| \ge |\pi_{\varpi^{\lfloor m/4 \rfloor}}(B)| \ge q^{\kappa \lfloor m/4 \rfloor} \ge q^{\frac{\kappa}{4} m - 1} \ge q^{\frac{\kappa}{4} r - 1}$. Consequently, for all $m \ge \frac{8}{\kappa \theta_{T+1}}$ and every $r \in [\lceil \theta_{T+1} m \rceil, m]$, we have $r \ge 8/\kappa$ and hence
+\begin{equation}\label{eq:bg-lower-slope}
+  \frac{d}{r} \log_q |\pi_{\varpi^r}(A)| \ge \frac{\kappa d}{8}.
+\end{equation}
+
+Assume now for contradiction that $|\pi_{\varpi^m}(\Phi(A))| \le \delta^{-\varepsilon} |\pi_{\varpi^m}(A)|$. Because $0 \in A$, both $X = A - A$ and $X = A + AA$ satisfy $X + A - A \subseteq \Phi(A)$, so \eqref{eq:bg-f2} yields, for every $m_1 \in \{0, 1, \dots, m\}$,
+\begin{equation}\label{eq:bg-allscale-small}
+  |\pi_{\varpi^{m_1}}(A - A)| \le \delta^{-\varepsilon}\,|\pi_{\varpi^{m_1}}(A)| \qquad \text{and} \qquad
+  |\pi_{\varpi^{m_1}}(A + AA)| \le \delta^{-\varepsilon}\,|\pi_{\varpi^{m_1}}(A)|.
+\end{equation}
+Define the monotone non-increasing sequence of minimal slopes
+\[
+  M_t := \min_{\lceil \theta_t m \rceil \le r \le m} \frac{d}{r} \log_q |\pi_{\varpi^r}(A)| \qquad (0 \le t \le T + 1).
+\]
+By \eqref{eq:bg-lower-slope} and our upper bound on $|\pi_{\varpi^m}(A)|$, we have
+\[
+  \frac{\kappa d}{8} \le M_{T+1} \le M_T \le \cdots \le M_0 = \frac{d}{m}\log_q |\pi_{\varpi^m}(A)| \le \Bigl(1 - \frac{\varepsilon_1}{4}\Bigr) d < d.
+\]
+Since $\sum_{t=0}^T (M_t - M_{t+1}) = M_0 - M_{T+1} < d$ and $T + 1 > 4 d / \varepsilon_4$, there exists an index $t \in \{0, 1, \dots, T\}$ such that $M_t - M_{t+1} < \varepsilon_4 / 4$. Let $r_1 \in [\lceil \theta_t m \rceil, m]$ attain the minimum $M_t$, and set
+\[
+  \sigma_1 := M_t = \frac{d}{r_1}\log_q |\pi_{\varpi^{r_1}}(A)| \in I, \qquad \delta_1 := q^{-r_1/d}.
+\]
+Because $r_1 \ge \theta_t m \ge \theta_T m$, for all sufficiently large $m$ we have $\delta_1 \le q^{-\theta_T m / d} \le \delta_*$ and
+\begin{equation}\label{eq:bg-delta-compare}
+  \delta^{-\varepsilon} = q^{\frac{\varepsilon_4 \theta_T}{2 d} m} \le q^{\frac{\varepsilon_4}{2 d} r_1} = \delta_1^{-\varepsilon_4 / 2}.
+\end{equation}
+Pick $i \in \{1, \dots, J\}$ such that $|\sigma_1 - \sigma^{(i)}| < \frac{1}{2}\varepsilon_{\mathrm{dS}}(\sigma^{(i)})$, and abbreviate $\sigma := \sigma^{(i)}$ and $\varepsilon' := \varepsilon_{\mathrm{dS}}(\sigma^{(i)}) \ge 2\varepsilon_4$. We verify \textup{(dS1)}--\textup{(dS3)} for $A \subseteq B_K(0, 1)$ at scale $\delta_1$ with parameters $(\sigma, \varepsilon')$:
+\begin{itemize}
+  \item \emph{Verification of \textup{(dS1)}:} By definition of $\sigma_1$ and $\sigma_1 < \sigma + \varepsilon'/2$,
+  \[
+    N(A, \delta_1) = |\pi_{\varpi^{r_1}}(A)| = \delta_1^{-\sigma_1} \le \delta_1^{-\sigma - \varepsilon'/2} \le \delta_1^{-\sigma - \varepsilon'}.
+  \]
+  \item \emph{Verification of \textup{(dS2)}:} Let $\rho \ge \delta_1$ and $x \in K$. If $\rho > 1$, then $N(A \cap B(x, \rho), \delta_1) \le N(A, \delta_1) \le \rho^\sigma \delta_1^{-\varepsilon'} N(A, \delta_1)$ trivially. Assume $\rho \in [\delta_1, 1]$ and $A \cap B(x, \rho) \neq \emptyset$; picking any $x' \in A \cap B(x, \rho) \subseteq \OK$, the ultrametric triangle inequality gives $B(x, \rho) = B(x', \rho) = x' + \varpi^r \OK$ with $r := r(\rho) = \lceil -d\log_q \rho \rceil \in \{0, 1, \dots, r_1\}$, satisfying $\rho^{-\sigma_1} \le q^{\frac{\sigma_1}{d} r}$. We check all three sub-ranges of $r$:
+  \begin{enumerate}[label=(\alph*)]
+    \item If $\lceil \theta_t m \rceil \le r \le r_1$: by definition of $M_t = \sigma_1$, $|\pi_{\varpi^r}(A)| \ge q^{\frac{\sigma_1}{d} r} \ge \rho^{-\sigma_1}$. Combining \eqref{eq:bg-f1}, \eqref{eq:bg-allscale-small}, and \eqref{eq:bg-delta-compare} gives
+    \[
+      N(A \cap B(x, \rho), \delta_1) \le \frac{|\pi_{\varpi^{r_1}}(A - A)|}{|\pi_{\varpi^r}(A)|} \le \delta_1^{-\varepsilon_4 / 2} \rho^{\sigma_1} N(A, \delta_1).
+    \]
+    \item If $\lceil \theta_{t+1} m \rceil \le r < \lceil \theta_t m \rceil$: then $r < r_1$ and $M_{t+1} > \sigma_1 - \varepsilon_4/4$, so $|\pi_{\varpi^r}(A)| \ge q^{\frac{M_{t+1}}{d} r} \ge q^{\frac{\sigma_1}{d} r} q^{-\frac{\varepsilon_4}{4 d} r_1} \ge \rho^{-\sigma_1} \delta_1^{\varepsilon_4 / 4}$. Again \eqref{eq:bg-f1}, \eqref{eq:bg-allscale-small}, and \eqref{eq:bg-delta-compare} yield
+    \[
+      N(A \cap B(x, \rho), \delta_1) \le \delta_1^{-\varepsilon_4 / 2} \cdot \delta_1^{-\varepsilon_4 / 4} \rho^{\sigma_1} N(A, \delta_1) = \delta_1^{-\frac{3}{4}\varepsilon_4} \rho^{\sigma_1} N(A, \delta_1).
+    \]
+    \item If $0 \le r < \lceil \theta_{t+1} m \rceil$: then $r \le \theta_{t+1} m = \gamma \theta_t m \le \gamma r_1 = \frac{\varepsilon_4}{4 d} r_1$, so $\rho^{-\sigma_1} \le q^r \le q^{\frac{\varepsilon_4}{4 d} r_1} = \delta_1^{-\varepsilon_4 / 4}$, and trivially
+    \[
+      N(A \cap B(x, \rho), \delta_1) \le N(A, \delta_1) \le \rho^{\sigma_1} \delta_1^{-\varepsilon_4 / 4} N(A, \delta_1).
+    \]
+  \end{enumerate}
+  Hence $N(A \cap B(x, \rho), \delta_1) \le \rho^{\sigma_1} \delta_1^{-\varepsilon_4} N(A, \delta_1)$ in all cases. Because $\delta_1 \le \rho \le 1$, $\sigma - \sigma_1 < \varepsilon'/2$, and $\varepsilon_4 \le \varepsilon'/2$, we have $\rho^{\sigma_1} \delta_1^{-\varepsilon_4} = \rho^\sigma \rho^{\sigma_1 - \sigma} \delta_1^{-\varepsilon_4} \le \rho^\sigma \delta_1^{-\varepsilon'/2 - \varepsilon_4} \le \rho^\sigma \delta_1^{-\varepsilon'}$, establishing \textup{(dS2)}.
+  \item \emph{Verification of \textup{(dS3)}:} Let $F \subsetneq K$ be any proper $\Qp$-subalgebra. If $F = \{0\}$, then $1 \in A_0 \subseteq A$ satisfies $d(1, \{0\}) = 1 \ge \delta_1^{\varepsilon'}$. If $F \neq \{0\}$, then $F$ is a finite-dimensional integral domain over $\Qp$ and hence a proper subfield $\Qp \subseteq F \subsetneq K$ (for any $x \in F \setminus \{0\}$, multiplication by $x$ is an injective, hence surjective, $\Qp$-linear endomorphism of $F$). Set $r_* := \lfloor \varepsilon_4 r_1 \rfloor$. Since $\varepsilon_4 \le 1/8$, we have $r_* \le \lfloor m/4 \rfloor$, while for $m \ge \frac{2}{\varepsilon_4 \theta_T}$ we have $r_* \ge \varepsilon_4 \theta_T m - 1 \ge \frac{1}{2}\varepsilon_4 \theta_T m > \theta_{T+1} m \ge \varepsilon_0 m$, so $r_* \in [\varepsilon_0 m, \lfloor m/4 \rfloor]$. Applying the subfield non-concentration hypothesis with $u = 1 \in R_m^\times$ at scale $r_*$ gives $|B \cap \mathcal{N}_{\varpi^{r_*}}(\OF)| \le q^{-\kappa r_*} |B| < |B|$, so there exists $b \in B \setminus \mathcal{N}_{\varpi^{r_*}}(\OF)$. Its lift $a \in A_0 \subseteq A$ satisfies $\dist_K(a, \OF) > q^{-r_*}$. Since $a \in \OK$ and $r_* \ge 1$, any $z \in F$ with $|a - z|_K \le q^{-r_*}$ automatically satisfies $|z|_K \le \max(|a|_K, q^{-r_*}) \le 1$, i.e., $z \in F \cap \OK = \OF$. Consequently, $\dist_K(a, F) = \dist_K(a, \OF) > q^{-r_*} \ge q^{-\varepsilon_4 r_1} = \delta_1^{\varepsilon_4 d}$, and thus
+  \[
+    d(a, F) = \dist_K(a, F)^{1/d} > \delta_1^{\varepsilon_4} \ge \delta_1^{\varepsilon'}.
+  \]
+\end{itemize}
+Applying de~Saxc\'e \cite[Theorem~4]{dS24} at scale $\delta_1$ now yields
+\[
+  N(A + AA, \delta_1) \ge \delta_1^{-\varepsilon'} N(A, \delta_1) \ge \delta_1^{-2\varepsilon_4} N(A, \delta_1),
+\]
+contradicting $N(A + AA, \delta_1) \le \delta^{-\varepsilon} N(A, \delta_1) \le \delta_1^{-\varepsilon_4/2} N(A, \delta_1)$ from \eqref{eq:bg-allscale-small}--\eqref{eq:bg-delta-compare}. This proves \eqref{eq:bg-growth}.
+
+\medskip
+\noindent\emph{Step 4: Iteration to density $> q^{(1 - \varepsilon_1/4)m}$.}
+Define recursively $A_0 \subseteq A_1 \subseteq \cdots \subseteq A_{J_0} \subseteq \OK$ by $A_{j+1} := \Phi(A_j)$, where $J_0 := \lceil d / \varepsilon \rceil$. Because $|\pi_{\varpi^m}(A_0)| \ge 1$ and $|\pi_{\varpi^m}(A_j)| \le |R_m| = q^m$, the strict growth \eqref{eq:bg-growth} cannot hold at all $J_0$ steps (otherwise $|\pi_{\varpi^m}(A_{J_0})| > q^{J_0 \frac{\varepsilon}{d} m} \ge q^m$). By monotonicity $A_j \subseteq A_{J_0}$ (since $0 \in A_0$), the reduction $S := \pi_{\varpi^m}(A_{J_0}) \subseteq R_m$ satisfies
+\begin{equation}\label{eq:bg-dense}
+  |S| > q^{(1 - \varepsilon_1/4)m}.
+\end{equation}
+For integers $L, D \ge 1$, set $\mathcal{P}(A_0; L, D) := \sum_{i=1}^L \prod_{\ell=1}^D A_0 - \sum_{i=1}^L \prod_{\ell=1}^D A_0$. Because $0, 1 \in A_0$, we have $A_0 \subseteq \mathcal{P}(A_0; 1, 1)$, and if $A_j \subseteq \mathcal{P}(A_0; L_j, D_j)$, then $(P_1 - Q_1)(P_2 - Q_2) = (P_1 P_2 + Q_1 Q_2) - (P_1 Q_2 + Q_1 P_2)$ gives $A_j A_j \subseteq \mathcal{P}(A_0; 2 L_j^2, 2 D_j)$ and padding the four linear terms of $\Phi(A_j)$ by $1^{D_j}$ gives $A_{j+1} = \Phi(A_j) \subseteq \mathcal{P}(A_0; 4 L_j + 2 L_j^2, 2 D_j)$. Defining $L_0 := 1$, $L_{j+1} := 4 L_j + 2 L_j^2$, and $D_{J_0} := 2^{J_0}$, induction yields $S \subseteq \pi_{\varpi^m}(\mathcal{P}(A_0; L_{J_0}, D_{J_0}))$.
+
+\medskip
+\noindent\emph{Step 5: Finite-ring Fourier transition to $\varpi^{\lceil \varepsilon_1 m \rceil} R_m \subseteq \langle B \rangle_s$.}
+Set $k := \lceil \varepsilon_1 m \rceil \in \{1, \dots, m\}$ and fix an arbitrary target $a \in \varpi^k R_m$. Let $R(a)$ be the number of tuples $(x_1, x_2, x_3, x_4, y_1, y_2, y_3, y_4) \in S^8$ such that
+\[
+  x_1 y_1 - x_2 y_2 + x_3 y_3 - x_4 y_4 = a \qquad \text{in } R_m.
+\]
+By discrete Fourier inversion on the finite abelian group $(R_m, +)$ with the non-degenerate additive character $\psi_m$,
+\[
+  R(a) = \frac{1}{q^m} \sum_{\xi \in R_m} \psi_m(-\xi a)\, |F(\xi)|^4, \qquad F(\xi) := \sum_{x, y \in S} \psi_m(\xi x y).
+\]
+For every $\xi \in \varpi^{m-k} R_m$, we have $\xi a \in \varpi^m R_m = \{0\}$, so $\psi_m(-\xi a) = 1$; since $|F(\xi)|^4 \ge 0$ for all $\xi$ and $F(0) = |S|^2$, discarding all nonzero terms in $\varpi^{m-k} R_m$ gives the lower bound
+\[
+  \frac{1}{q^m} \sum_{\xi \in \varpi^{m-k} R_m} \psi_m(-\xi a)\,|F(\xi)|^4 = \frac{1}{q^m} \sum_{\xi \in \varpi^{m-k} R_m} |F(\xi)|^4 \ge \frac{|S|^8}{q^m}.
+\]
+On the other hand, for any $\xi \in R_m \setminus \varpi^{m-k} R_m$ with $v_\varpi(\xi) = v \in \{0, 1, \dots, m - k - 1\}$, Cauchy--Schwarz in $y \in S$ and character orthogonality on $R_m$ give
+\begin{align*}
+  |F(\xi)|^2 &\le |S| \sum_{y \in R_m} \left|\sum_{x \in S} \psi_m(\xi x y)\right|^2
+  = |S| \sum_{x_1, x_2 \in S} \sum_{y \in R_m} \psi_m\bigl(\xi(x_1 - x_2) y\bigr) \\
+  &= q^m |S|\,\bigl|\{(x_1, x_2) \in S^2 : x_1 - x_2 \in \varpi^{m-v} R_m\}\bigr|
+  \le q^{m + v} |S|^2,
+\end{align*}
+since $|\varpi^{m-v} R_m| = q^v$. Hence $|F(\xi)|^4 \le q^{2m + 2v} |S|^4$. Because $|\{\xi \in R_m : v_\varpi(\xi) = v\}| = (1 - q^{-1}) q^{m - v}$, summing over $0 \le v \le m - k - 1$ gives
+\[
+  \left|\frac{1}{q^m} \sum_{\xi \notin \varpi^{m-k} R_m} \psi_m(-\xi a)\,|F(\xi)|^4\right|
+  \le q^{2m} |S|^4 (1 - q^{-1}) \sum_{v=0}^{m-k-1} q^v
+  = q^{2m} |S|^4\,\frac{q^{m-k} - 1}{q}
+  < q^{3m - k - 1} |S|^4.
+\]
+Combining the two regions with \eqref{eq:bg-dense} and $k = \lceil \varepsilon_1 m \rceil \ge \varepsilon_1 m$, we obtain
+\[
+  R(a) > \frac{|S|^4}{q^m}\bigl(|S|^4 - q^{4m - k - 1}\bigr)
+  > \frac{|S|^4}{q^m}\bigl(q^{4m - \varepsilon_1 m} - q^{4m - \varepsilon_1 m - 1}\bigr) > 0.
+\]
+Thus $a \in S\cdot S - S\cdot S + S\cdot S - S\cdot S$ for every $a \in \varpi^{\lceil \varepsilon_1 m \rceil} R_m$. Finally, since $S \cdot S \subseteq \pi_{\varpi^m}(\mathcal{P}(A_0; 2 L_{J_0}^2, 2 D_{J_0}))$, every element of $S\cdot S - S\cdot S + S\cdot S - S\cdot S$ lies in $\pi_{\varpi^m}(\mathcal{P}(A_0; 8 L_{J_0}^2, 2 D_{J_0})) \subseteq \langle B \rangle_s$ upon setting $s := \max(8 L_{J_0}^2, 2 D_{J_0}) = s(K, \kappa, \varepsilon_1)$ (padding sums with $0 \in B$ and products with $1 \in B$).
 \end{proof}
+
+\begin{remark}[Why Affine Translates $c + u\OF$ Do Not Obstruct Lemma~\ref{lem:bg-k}]\label{rem:affine-translates}
+Notice that Step~3 of Lemma~\ref{lem:bg-k} uses the subfield avoidance hypothesis only at $u = 1$: in \cite[Theorem~4]{dS24}, the combined sum-product set $A + AA$ already expands every non-subfield multiplicative coset $u\OF$ ($u \notin F$) and every affine translate $c + u\OF$ ($c \notin F$ or $u \notin F$) into a strictly larger $F$-span (for instance, when $K = \Qp(\sqrt{D})$ and $B \setminus \{0, 1\} \subset 1 + \sqrt{D}\Zp$, products $(1 + \sqrt{D} t_1)(1 + \sqrt{D} t_2) = (1 + D t_1 t_2) + \sqrt{D}(t_1 + t_2)$ immediately expand to full dimension in $\OK$). Moreover, whenever $0, 1 \in A \subseteq \OK$, concentration inside $\mathcal{N}_{\varpi^r}(c + u F)$ automatically forces concentration inside $\mathcal{N}_{\varpi^r}(\OF)$. By contrast, Theorem~\ref{thm:multilinear} and Lemma~\ref{lem:l2-flatten} retain hypothesis~\textup{(ii)} for \emph{all} units $u \in R_m^\times$ because Lemma~\ref{lem:l2-flatten} forms the relative multiplier set $B = (u_*^{-1} U_3) \cup \{0, 1\}$ for an arbitrary reference unit $u_* \in U_2$, and $B$ avoiding $\mathcal{N}_{\varpi^r}(\OF)$ is equivalent to $U_3$ avoiding $\mathcal{N}_{\varpi^r}(u_* \OF)$.
+\end{remark}
 
 \begin{lemma}[Asymmetric $L^2$-Flattening on $R_m$]\label{lem:l2-flatten}
 For every $K/\Qp$ and $\kappa_0 \in (0, 1)$, there exist $\varepsilon_2 = \varepsilon_2(K, \kappa_0) \in (0, 1/16)$ and $\delta_2 = \delta_2(K, \kappa_0) > 0$ such that for every $C_0 \ge 1$ and all sufficiently large $m$, if $\sigma$ is a sub-probability measure on $R_m^\times$ satisfying hypotheses \textup{(i)}--\textup{(ii)} of Theorem~\ref{thm:multilinear} for $r \in [\varepsilon_2 m, \lfloor m/4 \rfloor]$, and $\mu$ is a sub-probability measure on $R_m$ satisfying ball non-concentration $\sup_{a \in R_m} \mu(a + \varpi^{\lfloor m/8 \rfloor} R_m) \le C_0 q^{-\kappa_0 \lfloor m/8 \rfloor}$ together with $\|\mu\|_2^2 \ge q^{-3m/4}$, then
@@ -363,11 +527,11 @@ Then $0, 1 \in B$ by construction, and every $b \in B \setminus \{0\}$ satisfies
   Z := \varpi^{e_1} R_m \subseteq \langle B \rangle_s, \qquad e_1 := \lceil m/16 \rceil.
 \]
 
-Now let $b_1, \dots, b_t \in B \setminus \{0\} \subset R_m^\times$ ($t \le s$). By induction using Ruzsa's triangle inequality for unit scalings, each product $p = b_1 \cdots b_t$ satisfies $|p A' + A'| \le K_1^{O(t)} |A'|$, and hence $|A' - p A'| \le K_0 \cdot K_1^{O(t)} |A'| \le K_1^{O(t)} |A'|$. For any element $y = \sum_{i=1}^{2s} \epsilon_i p_i \in \langle B \rangle_s$ ($\epsilon_i \in \{\pm 1\}$, $p_i \in \prod_{j=1}^s B$), applying Petridis's Plünnecke--Ruzsa theorem \cite{Pet12} to the family $B_0 := A'$ and $B_i := \epsilon_i p_i A'$ ($1 \le i \le 2s$) yields a nonempty subset $X \subseteq A'$ such that
+Now let $b_1, \dots, b_t \in B \setminus \{0\} \subset R_m^\times$ ($t \le s$). By induction using Ruzsa's triangle inequality for unit scalings, each product $p = b_1 \cdots b_t$ satisfies $|p A' + A'| \le K_1^{2t - 1} |A'|$, and hence $|A' - p A'| \le K_0 K_1^{2t - 1} |A'| \le K_1^{2t} |A'|$. If $p = 0$ (which occurs because $0 \in B$), then $p A' = \{0\}$ trivially satisfies $|A' \pm p A'| = |A'| \le K_1^{2s} |A'|$. For any element $y = \sum_{i=1}^{2s} \epsilon_i p_i \in \langle B \rangle_s$ ($\epsilon_i \in \{\pm 1\}$, $p_i \in \prod_{j=1}^s B$), applying the different-summands Plünnecke--Ruzsa inequality \cite[Corollary~6.29]{TV06} to the abelian group $(R_m, +)$ with base set $A'$ and summands $B_0 := A'$ and $B_i := \epsilon_i p_i A'$ ($1 \le i \le 2s$) yields a nonempty subset $X \subseteq A'$ such that
 \[
-  |y A' + A'| \le \Bigl|A' + \sum_{i=1}^{2s} \epsilon_i p_i A'\Bigr| \le \Bigl|X + A' + \sum_{i=1}^{2s} \epsilon_i p_i A'\Bigr| \le K_0^{2s + 1} K_1^{O(s^2)} |A'| = K_1^{C_2(s)} |A'|.
+  |y A' + A'| \le \Bigl|A' + \sum_{i=1}^{2s} \epsilon_i p_i A'\Bigr| \le \Bigl|X + A' + \sum_{i=1}^{2s} \epsilon_i p_i A'\Bigr| \le K_0 \cdot (K_1^{2s})^{2s}\, |X| \le K_1^{4s^2 + 1} |A'|.
 \]
-In particular, \emph{every} $y \in Z \subseteq \langle B \rangle_s$ satisfies $|y A' + A'| \le K_1^{C_2} |A'|$.
+In particular, setting $C_2(s) := 4 s^2 + 1$, \emph{every} $y \in Z \subseteq \langle B \rangle_s$ satisfies $|y A' + A'| \le K_1^{C_2(s)} |A'|$. (Explicit parameter chain: $(K, \kappa_0)$ with $\varepsilon_1 = 1/16$ fixes $\varepsilon_2, s$ via Lemma~\ref{lem:bg-k}; Schoen BSG and Ruzsa covering fix the absolute exponent $C_1$ in $K_1 = q^{C_1 \delta_2 m}$ and the $O(\delta_2)m$ constants $C_3, C_4$ in \eqref{eq:A-card} and $\mu(A') \ge q^{-C_4 \delta_2 m}$; finally choosing $\delta_2 < \min\bigl(\frac{\kappa_0 \varepsilon_2}{4 C_5},\; \frac{1/32}{C_1 C_2(s) + C_3},\; \frac{\kappa_0 / 16}{C_1 C_2(s) + C_4}\bigr)$ closes all inequalities simultaneously.)
 
 For each fixed $y \in Z$, Cauchy--Schwarz on $r_{yA' + A'}(w) := |\{(a_1, a_3) \in (A')^2 : y a_1 + a_3 = w\}|$ (which sums to $|A'|^2$ even for zero divisors $y \in Z$) gives
 \[
@@ -663,9 +827,17 @@ Now partition $J_F \cap U_b$ into disjoint prefix cylinders $I_{\mathbf{w}_0}$ o
 \]
 with effective frequency $|\zeta_{\mathbf{w}_0} \widetilde{\phi}_{\mathbf{w}_0}'|_F \ge c_3 q_F^{(1/2 - \eta)m}$.
 
-To bound $\int_{I_{\mathbf{w}_0}} \widetilde{\psi}_F(\zeta_{\mathbf{w}_0} t)\,d\nu(t)$ while preserving the cylinder weight $\nu(I_{\mathbf{w}_0})$, write $t = \widetilde{\phi}_{\mathbf{w}_0}(s)$ ($s \in J_F \cap U_{\mathrm{end}(\mathbf{w}_0)}$) and prepend $\widetilde{\phi}_{\mathbf{w}_0}$ as an outer branch inside the Theorem~\ref{thm:main} multilinear engine for $\widetilde{\Phi}$ over $F$ (which satisfies hypotheses (i)--(ii) by Lemma~\ref{lem:min-subfield}(b)--(c)). Decompose $s = \widetilde{\phi}_{\mathbf{w}_1 \cdots \mathbf{w}_{2k+1}}(z)$ at active modulus $m' := \lfloor (\frac{1}{2} - \eta)m / (3k + 2) \rfloor$, with $L_{\mathrm{odd}}' = m' + C_{\widetilde{\Phi}}''$, $L_{\mathrm{even}}' = m' + C_3'$, and $s_{\mathrm{in}}' = m' + C_{\widetilde{\Phi}}'$. Crucially, by the uniform Tate bound $\|N(\widetilde{\phi}_{\mathbf{w}_0})\| \le M_0$ (independent of $|\mathbf{w}_0| \asymp m/2$!), freezing the outer derivative $\widetilde{\phi}_{\mathbf{w}_0}'(\widetilde{\phi}_{\mathbf{w}_1 \cdots \mathbf{w}_{2k}}(z))$ at a point $x_{\mathbf{w}_1}$ determined solely by the first odd buffer block $\mathbf{w}_1$ incurs a relative error of norm at most $M_0 |\widetilde{\phi}_{\mathbf{w}_1}'|_F \le M_0 q_F^{-L_{\mathrm{odd}}'} \le q_F^{-m'}$, which vanishes \emph{identically} inside $\widetilde{\psi}_F$! Thus the constant scalar $\widetilde{\zeta}_{\mathbf{w}_0, \mathbf{w}_1} := \zeta_{\mathbf{w}_0}\widetilde{\phi}_{\mathbf{w}_0}'(x_{\mathbf{w}_1})$ factors completely out of the multilinear product $X_1 \cdots X_k$, and the Gibbs conditional density on $\mathbf{w}_1 \cdots \mathbf{w}_{2k+1}$ given $\mathbf{w}_0$ equals $\nu(I_{\mathbf{w}_0}) \cdot \nu_{\mathrm{end}(\mathbf{w}_0)}$ up to $O(\theta_g^{c_2 m'})$. Applying Theorem~\ref{thm:multilinear} over $F$ yields
+To bound $\int_{I_{\mathbf{w}_0}} \widetilde{\psi}_F(\zeta_{\mathbf{w}_0} t)\,d\nu(t)$ while preserving the cylinder weight $\nu(I_{\mathbf{w}_0})$, write $t = \widetilde{\phi}_{\mathbf{w}_0}(s)$ ($s \in J_F \cap U_{\mathrm{end}(\mathbf{w}_0)}$) and prepend $\widetilde{\phi}_{\mathbf{w}_0}$ as an outer branch inside the Theorem~\ref{thm:main} multilinear engine for $\widetilde{\Phi}$ over $F$ (which satisfies hypotheses (i)--(ii) by Lemma~\ref{lem:min-subfield}(b)--(c)). Crucially, to avoid scale mismatch across good cylinders whose effective frequencies range over $[c_3 q_F^{(1/2 - \eta)m}, C_3 q_F^{m/2}]$, define the \emph{per-cylinder} effective valuation
 \[
-  \left|\int_{I_{\mathbf{w}_0}} \widetilde{\psi}_F\bigl(\varpi_F^{-m} h_{\widetilde{u}}(t)\bigr)\,d\nu(t)\right| \le C_4 \nu(I_{\mathbf{w}_0})\, q_F^{-\delta_1 m}.
+  N'(\mathbf{w}_0) := -v_{\varpi_F}\bigl(\zeta_{\mathbf{w}_0}\,\widetilde{\phi}_{\mathbf{w}_0}'(x_{\mathrm{end}(\mathbf{w}_0)})\bigr) \in \bigl[\bigl(\tfrac{1}{2} - \eta\bigr)m - O(1),\; \tfrac{1}{2} m + O(1)\bigr],
+\]
+and set the per-cylinder active modulus and block parameters
+\[
+  m'(\mathbf{w}_0) := \left\lfloor \frac{N'(\mathbf{w}_0) - C_*'}{3k + 2} \right\rfloor \ge \frac{1/2 - \eta}{3k + 2} m - O(1),
+\]
+with $L_{\mathrm{odd}}'(\mathbf{w}_0) := m'(\mathbf{w}_0) + C_{\widetilde{\Phi}}''$, $L_{\mathrm{even}}'(\mathbf{w}_0) := m'(\mathbf{w}_0) + C_3'$, and $s_{\mathrm{in}}'(\mathbf{w}_0) := m'(\mathbf{w}_0) + C_{\widetilde{\Phi}}'$. Decomposing $s = \widetilde{\phi}_{\mathbf{w}_1 \cdots \mathbf{w}_{2k+1}}(z)$ at these per-cylinder scales ensures the exact valuation balance $N'(\mathbf{w}_0) - k(L_{\mathrm{odd}}'(\mathbf{w}_0) + L_{\mathrm{even}}'(\mathbf{w}_0)) - s_{\mathrm{in}}'(\mathbf{w}_0) = m'(\mathbf{w}_0) + O(1)$ on \emph{every} good cylinder $\mathbf{w}_0$. By the uniform Tate bound $\|N(\widetilde{\phi}_{\mathbf{w}_0})\| \le M_0$ (independent of $|\mathbf{w}_0| \asymp m/2$), freezing the outer derivative $\widetilde{\phi}_{\mathbf{w}_0}'(\widetilde{\phi}_{\mathbf{w}_1 \cdots \mathbf{w}_{2k}}(z))$ at a point $x_{\mathbf{w}_1}$ determined solely by the first odd buffer block $\mathbf{w}_1$ incurs a relative error of norm at most $M_0 |\widetilde{\phi}_{\mathbf{w}_1}'|_F \le M_0 q_F^{-L_{\mathrm{odd}}'(\mathbf{w}_0)} \le q_F^{-m'(\mathbf{w}_0)}$, which vanishes \emph{identically} inside $\widetilde{\psi}_F$! Thus the constant scalar $\widetilde{\zeta}_{\mathbf{w}_0, \mathbf{w}_1} := \zeta_{\mathbf{w}_0}\widetilde{\phi}_{\mathbf{w}_0}'(x_{\mathbf{w}_1})$ factors completely out of the multilinear product $X_1 \cdots X_k$, and the Gibbs conditional density on $\mathbf{w}_1 \cdots \mathbf{w}_{2k+1}$ given $\mathbf{w}_0$ equals $\nu(I_{\mathbf{w}_0}) \cdot \nu_{\mathrm{end}(\mathbf{w}_0)}$ up to $O(\theta_g^{c_2 m'(\mathbf{w}_0)})$. Applying Theorem~\ref{thm:multilinear} over $F$ at modulus $m_{\mathrm{eff}}'(\mathbf{w}_0) \asymp m'(\mathbf{w}_0)$ yields
+\[
+  \left|\int_{I_{\mathbf{w}_0}} \widetilde{\psi}_F\bigl(\varpi_F^{-m} h_{\widetilde{u}}(t)\bigr)\,d\nu(t)\right| \le C_4 \nu(I_{\mathbf{w}_0})\, q_F^{-\delta_0 m'(\mathbf{w}_0)} \le C_4 \nu(I_{\mathbf{w}_0})\, q_F^{-\delta_1 m}.
 \]
 Summing over all good cylinders $I_{\mathbf{w}_0}$ ($\sum_{\mathbf{w}_0} \nu(I_{\mathbf{w}_0}) \le 1$) and all charts $b \in \mathcal{A}$, and adding the bad-set bound $\nu(E_{\widetilde{u}}(q_F^{-\eta m}))$, yields $|\widehat{\gamma_*\nu}(\xi)| \le C' q_F^{-\delta' m} \le C |\xi|_K^{-\delta}$.
 \end{proof}
@@ -721,7 +893,7 @@ where each $c_j(t) \in \Qp[t]$ has strictly decreasing degree $\deg c_j = d - 1 
 Let $K = \QQ_3(\alpha)$ be the unramified cubic extension defined by $\alpha^3 = \alpha + 1$, with $\OK = \ZZ_3[\alpha]$ and $H := \QQ_3 \oplus \QQ_3 \alpha \subsetneq K$. Embedding the nonlinear $\QQ_3$-IFS $\Phi_{f_1}$ via the curved $\QQ_3$-analytic parabola $\gamma(t) = t + \alpha t^2$ gives a nonlinear $K$-analytic Markov IFS whose attractor $\gamma(J_{f_1}) \subset H$ avoids every affine $\QQ_3$-line yet lies inside $H$. Its trace-orthogonal unit $\xi_0 = -4 - 9\alpha + 6\alpha^2 \in \OK^\times$ satisfies $\Tr_{K/\QQ_3}(\xi_0 H) = \{0\}$, so $|\widehat{\gamma_*\mu_{f_1}}(3^{-m}\xi_0)| \equiv 1$ for all $m \ge 1$ (confirmed numerically in Appendix~\ref{app:numerics}).
 \end{example}
 
-\section{Arithmetic and Analytic Applications (Proofs of Theorems~\ref{thm:normality} and \ref{thm:restriction})}\label{sec:apps}
+\section{Arithmetic and Analytic Applications (Proofs of Theorem~\ref{thm:normality} and Corollary~\ref{cor:restriction})}\label{sec:apps}
 
 \subsection{Exact $O(n^d)$ Ultrametric DEL Engine and Normality (Theorem~\ref{thm:normality})}
 We begin with the exact Fourier-$\ell^1$ bound for shifted cylinder observables on $\Zp$.
@@ -778,16 +950,16 @@ Summing over $0 \le n, n' < N$ (with the $O(L N)$ near-diagonal pairs $|n - n'| 
 \[
   \int_{\OK} \left|\frac{1}{N}\sum_{n=0}^{N-1} f_n(x)\right|^2 d\mu(x) \le \frac{K_g}{N} \qquad \text{for all } N \ge 1
 \]
-(machine-verified in \texttt{UltrametricDEL.lean}). By the classical Davenport--Erdős--LeVeque argument \cite{DEL63}, summing along the subsequence $N_k = k^2$ gives $\frac{1}{k^2}\sum_{n=0}^{k^2-1} f_n(x) \to 0$ $\mu$-a.e.\ by Borel--Cantelli, and boundedness of $f_n$ bridges intermediate $k^2 \le N < (k+1)^2$ with error $O(1/k)$. Intersecting over the countable dense family of mean-zero cylinder observables $g$ concludes the proof.
+(machine-verified in \texttt{UltrametricDEL.lean}). By the classical Davenport--Erdős--LeVeque argument \cite{DEL63}, summing along the subsequence $N_k = k^2$ gives $\frac{1}{k^2}\sum_{n=0}^{k^2-1} f_n(x) \to 0$ $\mu$-a.e.\ by Borel--Cantelli, and boundedness of $f_n$ bridges intermediate $k^2 \le N < (k+1)^2$ with error $O(1/k)$. Intersecting over the countable dense family of mean-zero cylinder observables $g$ concludes the proof. \textup{(Part \textup{(a)}, on Borel probability measures $\mu$ over $\Zp$, is machine-verified end-to-end in \texttt{PadicNormalityAE.lean}.)}
 \end{proof}
 
 \begin{remark}[Sharpness of $\Fp$-Box Digits vs.\ Teichmüller Representatives]\label{rem:teichmuller}
 In an unramified extension $K/\Qp$ ($f \ge 2$), choosing the canonical \emph{multiplicative} Teichmüller digit set $\mathcal{T} = \{0\} \cup \{\zeta \in \OK : \zeta^{q-1} = 1\}$ instead of an $\Fp$-box digit set destroys the multiplicative factorization of $A_n(\xi)$ across coordinates: the carry-free block sum over $\sum_{j=0}^{n-1} d_j p^j$ ($d_j \in \mathcal{T}$) is no longer a 1D geometric series, and its Fourier $\ell^1$ norm can grow exponentially in $n$ because $\mathcal{T}$ is nonlinearly embedded in $\OK/p^n\OK$. This explains why Theorem~\ref{thm:normality}(b) explicitly requires $\Fp$-box digits (or coordinatewise $T_p^{\mathrm{vec}}$).
 \end{remark}
 
-\subsection{Local-Field Tomas--Stein Restriction and Self-Convolutions (Theorem~\ref{thm:restriction})}
-\begin{proof}[Proof of Theorem~\ref{thm:restriction}]
-Part (a) is the local-field analogue of Mockenhaupt \cite{Moc00} and Bak--Seeger \cite{BS11}. In fact, the ultrametric geometry makes the Littlewood--Paley decomposition \emph{exact without smooth cutoffs}: define the sharp shell projections $\widehat{P_0 g} := \mathbf{1}_{\OK}\widehat{g}$ and $\widehat{P_j g} := \mathbf{1}_{\{|\xi|_K = q^j\}}\widehat{g}$ ($j \ge 1$), so $P_j g = g * K_j$ with $K_j = q^j \mathbf{1}_{\varpi^j\OK} - q^{j-1}\mathbf{1}_{\varpi^{j-1}\OK}$. For the $TT^*$ operator $T^* T f = f * \widehat{\mu}$ on $L^2(\mu)$, decompose $\widehat{\mu} = \sum_{j=0}^\infty \widehat{\mu}_j$ where $\widehat{\mu}_j := \widehat{\mu}\cdot \mathbf{1}_{\{|\xi|_K = q^j\}}$ (and $\mathbf{1}_{\OK}$ for $j=0$). Then:
+\subsection{Local-Field Tomas--Stein Restriction and Self-Convolutions (Corollary~\ref{cor:restriction})}
+\begin{proof}[Proof of Corollary~\ref{cor:restriction}]
+Part (a) combines our power-law Fourier decay with the local-field Mockenhaupt--Bak--Seeger restriction framework (established over $\RR^d$ in \cite{Moc00,BS11} and over local fields / $\Qp$ in Papadimitropoulos \cite{Pap10} and Fraser--Hambrook \cite{FH20}). In fact, the ultrametric geometry makes the Littlewood--Paley decomposition \emph{exact without smooth cutoffs}: define the sharp shell projections $\widehat{P_0 g} := \mathbf{1}_{\OK}\widehat{g}$ and $\widehat{P_j g} := \mathbf{1}_{\{|\xi|_K = q^j\}}\widehat{g}$ ($j \ge 1$), so $P_j g = g * K_j$ with $K_j = q^j \mathbf{1}_{\varpi^j\OK} - q^{j-1}\mathbf{1}_{\varpi^{j-1}\OK}$. For the $TT^*$ operator $T^* T f = f * \widehat{\mu}$ on $L^2(\mu)$, decompose $\widehat{\mu} = \sum_{j=0}^\infty \widehat{\mu}_j$ where $\widehat{\mu}_j := \widehat{\mu}\cdot \mathbf{1}_{\{|\xi|_K = q^j\}}$ (and $\mathbf{1}_{\OK}$ for $j=0$). Then:
 \begin{itemize}
   \item $L^1 \to L^\infty$ Fourier-decay bound: $\|f * \widehat{\mu}_j\|_{L^\infty(K)} \le \|\widehat{\mu}_j\|_{L^\infty(K)} \|f\|_{L^1(K)} \le C_\delta q^{-\delta j} \|f\|_{L^1(K)}$;
   \item $L^2 \to L^2$ Frostman bound: by Plancherel's theorem, the multiplier of $f \mapsto f * \widehat{\mu}_j$ on the frequency side is $\mu * K_j$, where $\widehat{\mathbf{1}_{\{|\xi|_K \le q^j\}}} = q^j \mathbf{1}_{\varpi^j\OK}$ gives
@@ -807,11 +979,11 @@ so $h_m$ belongs to the ultrametric Taibleson--Lipschitz space $\Lambda_{m\delta
 
 \section{Lean 4 Core Formalization and Honest Verification Boundary}\label{sec:lean}
 
-To provide a machine-checked algebraic and finite-harmonic-analysis backbone without overclaiming formal verification of deep external literature or analytic assembly, the companion repository \texttt{lean/} formalizes four self-contained modules (51 exported theorems audited via \texttt{\#print axioms}) under \texttt{leanprover/lean4:v4.36.0} and \texttt{mathlib4} (commit \texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}), with \texttt{autoImplicit = false}, \texttt{relaxedAutoImplicit = false}, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, and zero custom \texttt{axiom} declarations. Every exported theorem in \texttt{lean/PadicNonlinearFourier.lean} depends exclusively on standard Lean foundational axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). In particular, \texttt{TwistedCoboundary.lean} verifies the formal power-series identities and algebraic commutator-translation core (radius-of-convergence bounds and global meromorphic continuation are verified in the manuscript proofs).
+To provide a machine-checked algebraic, finite-harmonic-analysis, and measure-theoretic backbone without overclaiming formal verification of deep external literature or unformalized analytic assembly, the companion repository \texttt{lean/} formalizes five self-contained modules (66 exported theorems audited via \texttt{\#print axioms}) under \texttt{leanprover/lean4:v4.36.0} and \texttt{mathlib4} (commit \texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}), with \texttt{autoImplicit = false}, \texttt{relaxedAutoImplicit = false}, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, and zero custom \texttt{axiom} declarations. Every exported theorem in \texttt{lean/PadicNonlinearFourier.lean} depends exclusively on standard Lean foundational axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). In particular, \texttt{PadicNormalityAE.lean} delivers a complete end-to-end machine-verified proof of Theorem~\ref{thm:normality}(a) on Borel probability measures over $\Zp$, while \texttt{TwistedCoboundary.lean} verifies the formal power-series identities and algebraic commutator-translation core (radius-of-convergence bounds and global meromorphic continuation are verified in the manuscript proofs).
 
 \begin{table}[ht]
 \centering
-\caption{Honest Verification Boundary: Machine-Verified Lean 4 Core (51 Audited Theorems) vs.\ Cited Literature and Paper Assembly.}
+\caption{Honest Verification Boundary: Machine-Verified Lean 4 Core and End-to-End Theorem~\ref{thm:normality}(a) (66 Audited Theorems) vs.\ Cited Literature and Paper Assembly.}
 \label{tab:lean-boundary}
 \small
 \begin{tabular}{@{}p{0.26\linewidth}p{0.34\linewidth}p{0.34\linewidth}@{}}
@@ -826,9 +998,11 @@ To provide a machine-checked algebraic and finite-harmonic-analysis backbone wit
 \addlinespace
 \texttt{UltrametricDEL.lean} (6 theorems) & Lemma~\ref{lem:del-l1} exact shifted-cylinder factorization, spectral gap, explicit $3 + n\log p$ $\ell^1$ bound, ultrametric non-cancellation, and $O(1/N)$ DEL variance bound & \textbf{Machine-verified in Lean 4.36.0} (bridged to \texttt{ZMod.dft}) \\
 \addlinespace
-Published upstream theorems & Salehi Golsefidy \cite[Thm.~1]{SG20}, de Saxcé \cite{dS24}, Petridis \cite{Pet12}, Schoen \cite{Sch15}, Bowen/Parry--Pollicott \cite{Bow75,PP90}, Favre--Rivera-Letelier \cite{FRL10}, Bak--Seeger \cite{BS11} & \textbf{Cited peer-reviewed literature} (primary-source verified; not re-formalized in Lean) \\
+\texttt{PadicNormalityAE.lean} (15 theorems) & \textbf{End-to-end Theorem~\ref{thm:normality}(a)}: measurability of $\pi_{p^M}$, $p$-adic Fourier expansion, correlation decay, $L^2$ variance, Markov + Borel--Cantelli, $\mu$-a.e.\ frequency $p^{-L}$ for all $L \ge 1$ and $a \in \ZZ/p^L\ZZ$ & \textbf{End-to-end machine-verified in Lean 4.36.0} on \texttt{MeasureTheory.Measure $\Zp$} \\
 \addlinespace
-Analytic \& dynamical assembly & Lemma~\ref{lem:montel-sep} (Montel compactness), Lemma~\ref{lem:l2-flatten}, Section~\ref{sec:main-proof} Gibbs decoupling \& minimal-subfield descent, global rigid meromorphic extension & \textbf{Human/referee-verified paper proofs} (unformalized in Lean) \\
+Published upstream theorems & de Saxcé \cite[Thm.~4]{dS24}, Salehi Golsefidy \cite[Thm.~1]{SG20}, Tao--Vu \cite[Cor.~6.29]{TV06}, Petridis \cite{Pet12}, Schoen \cite{Sch15}, Bowen/Parry--Pollicott \cite{Bow75,PP90}, Favre--Rivera-Letelier \cite{FRL10}, Papadimitropoulos \cite{Pap10}, Bak--Seeger \cite{BS11}, Fraser--Hambrook \cite{FH20} & \textbf{Cited peer-reviewed literature} (primary-source verified; not re-formalized in Lean) \\
+\addlinespace
+Analytic \& dynamical assembly & Lemma~\ref{lem:montel-sep} (Montel compactness), Lemma~\ref{lem:bg-k}--\ref{lem:l2-flatten}, Section~\ref{sec:main-proof} Gibbs decoupling \& minimal-subfield descent, global rigid meromorphic extension & \textbf{Human/referee-verified paper proofs} (unformalized in Lean) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -912,8 +1086,8 @@ Cambridge J. Math., to appear (\texttt{arXiv:2306.01275}), 2026.
 
 \bibitem{ARHW26a}
 A. Algom, F. Rodriguez Hertz, and Z. Wang,
-\emph{Spectral gaps and Fourier decay for self-conformal measures in the plane},
-Trans. Amer. Math. Soc. \textbf{379} (2026), to appear (\texttt{arXiv:2407.11688}).
+\emph{Spectral gaps and Fourier decay for self-conformal measures on the plane},
+Trans. Amer. Math. Soc. \textbf{379} (2026), no. 6, 3953--3991 (\texttt{arXiv:2407.11688}).
 
 \bibitem{BS11}
 J.-G. Bak and A. Seeger,
@@ -963,7 +1137,8 @@ Michigan Math. J. \textbf{10} (1963), no. 3, 311--314.
 \bibitem{dS24}
 N. de Saxc\'e,
 \emph{A presentation of the discretized sum-product in division algebras},
-in \emph{Recent Developments in Fractals and Related Fields} (Porquerolles 2022), HAL preprint \texttt{hal-04730759}, 2024.
+in \emph{Recent Developments in Fractals and Related Fields} (Porquerolles 2022),
+Trends in Mathematics, Birkh\"auser/Springer Cham, 2025, pp. 347--372 (\texttt{hal-04730759}).
 
 \bibitem{FRL06}
 C. Favre and J. Rivera-Letelier,
@@ -974,6 +1149,11 @@ Math. Ann. \textbf{335} (2006), no. 2, 311--361.
 C. Favre and J. Rivera-Letelier,
 \emph{Th\'eorie ergodique des fractions rationnelles sur un corps ultram\'etrique},
 Proc. Lond. Math. Soc. (3) \textbf{100} (2010), no. 1, 116--154.
+
+\bibitem{FH20}
+R. Fraser and K. Hambrook,
+\emph{Explicit Salem sets, Fourier restriction, and metric Diophantine approximation in the $p$-adic numbers},
+Proc. Roy. Soc. Edinburgh Sect. A \textbf{150} (2020), no. 3, 1265--1288 (\texttt{arXiv:1708.05770}).
 
 \bibitem{Hsi00}
 L.-C. Hsia,
@@ -1000,6 +1180,11 @@ G. Mockenhaupt,
 \emph{Salem sets and restriction properties of Fourier transforms},
 Geom. Funct. Anal. \textbf{10} (2000), no. 6, 1579--1587.
 
+\bibitem{Pap10}
+C. Papadimitropoulos,
+\emph{Salem sets in local fields, the Fourier restriction phenomenon and the Hausdorff--Young inequality},
+J. Funct. Anal. \textbf{259} (2010), no. 1, 1--27.
+
 \bibitem{PP90}
 W. Parry and M. Pollicott,
 \emph{Zeta functions and the periodic orbit structure of hyperbolic dynamics},
@@ -1022,7 +1207,7 @@ Amer. J. Math. \textbf{146} (2024), no. 4, 945--982 (\texttt{arXiv:2009.01703}).
 
 \bibitem{SG20}
 A. Salehi Golsefidy,
-\emph{Sum-product phenomena: $p$-adic case},
+\emph{Sum-product phenomena: $\mathfrak{p}$-adic case},
 J. Anal. Math. \textbf{142} (2020), no. 2, 349--419 (\texttt{arXiv:1602.00400}).
 
 \bibitem{Sch15}
@@ -1034,6 +1219,11 @@ Combinatorica \textbf{35} (2015), no. 6, 695--701.
 J. Shen,
 \emph{$p$-adic sum-product, projections, and Furstenberg sets},
 preprint (\texttt{arXiv:2607.12251}), 2026.
+
+\bibitem{TV06}
+T. Tao and V. Vu,
+\emph{Additive Combinatorics},
+Cambridge Stud. Adv. Math., vol. 105, Cambridge Univ. Press, Cambridge, 2006.
 
 \end{thebibliography}
 

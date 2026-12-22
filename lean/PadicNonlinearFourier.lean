@@ -2,17 +2,19 @@ import PadicNonlinearFourier.TwistedCoboundary
 import PadicNonlinearFourier.UltrametricLinearization
 import PadicNonlinearFourier.FiniteRingHarmonicBridge
 import PadicNonlinearFourier.UltrametricDEL
+import PadicNonlinearFourier.PadicNormalityAE
 
 /-!
 # PadicNonlinearFourier: Root Export and Kernel Axiom Audit
 
-This root module imports all four verified Lean 4.36.0 modules accompanying
+This root module imports all five verified Lean 4.36.0 modules accompanying
 "Power-Law Fourier Decay, Subfield-Curve Rigidity, and Base-p Normality for
 Nonlinear Expanding Analytic and Rational Maps over Local Fields" and audits
-every exported theorem via `#print axioms`.
+every exported theorem (66 theorems total, including end-to-end Theorem 1.6(a)
+in `PadicNormalityAE.lean`) via `#print axioms`.
 -/
 
--- Module 1: TwistedCoboundary.lean
+-- Module 1: TwistedCoboundary.lean (12 audited theorems)
 #print axioms PadicNonlinearFourier.TwistedCoboundary.constantCoeff_subst_eq
 #print axioms PadicNonlinearFourier.TwistedCoboundary.isUnit_subst_iff
 #print axioms PadicNonlinearFourier.TwistedCoboundary.subst_inv_of_isUnit
@@ -26,7 +28,7 @@ every exported theorem via `#print axioms`.
 #print axioms PadicNonlinearFourier.TwistedCoboundary.poincare_infinitely_many_preimages_in_ball
 #print axioms PadicNonlinearFourier.TwistedCoboundary.poincare_preimage_in_ball_infinite
 
--- Module 2: UltrametricLinearization.lean
+-- Module 2: UltrametricLinearization.lean (13 audited theorems)
 #print axioms PadicNonlinearFourier.UltrametricLinearization.ultrametric_exact_similitude
 #print axioms PadicNonlinearFourier.UltrametricLinearization.evalPS_self
 #print axioms PadicNonlinearFourier.UltrametricLinearization.evalPS_sub_linear_eq_tsum
@@ -41,7 +43,7 @@ every exported theorem via `#print axioms`.
 #print axioms PadicNonlinearFourier.UltrametricLinearization.quadratic_curving_error_of_powerSeries
 #print axioms PadicNonlinearFourier.UltrametricLinearization.powerSeries_quadratic_curving_affine_line_pullback
 
--- Module 3: FiniteRingHarmonicBridge.lean
+-- Module 3: FiniteRingHarmonicBridge.lean (20 audited theorems)
 #print axioms PadicNonlinearFourier.FiniteRingHarmonicBridge.ringDFT_zmod_eq_dft
 #print axioms PadicNonlinearFourier.FiniteRingHarmonicBridge.isNondegenerateChar_zmod_stdAddChar
 #print axioms PadicNonlinearFourier.FiniteRingHarmonicBridge.unitMulConv_nonneg
@@ -63,10 +65,27 @@ every exported theorem via `#print axioms`.
 #print axioms PadicNonlinearFourier.FiniteRingHarmonicBridge.multilinear_expSum_bound_from_flattening
 #print axioms PadicNonlinearFourier.FiniteRingHarmonicBridge.multilinear_expSum_power_decay
 
--- Module 4: UltrametricDEL.lean
+-- Module 4: UltrametricDEL.lean (6 audited theorems)
 #print axioms PadicNonlinearFourier.UltrametricDEL.dft_shiftedObs_factorization
 #print axioms PadicNonlinearFourier.UltrametricDEL.dft_shiftedObs_spectral_gap
 #print axioms PadicNonlinearFourier.UltrametricDEL.dirichletBlockSum_slice_l1_bound
 #print axioms PadicNonlinearFourier.UltrametricDEL.shiftedObs_fourier_l1_bound
 #print axioms PadicNonlinearFourier.UltrametricDEL.ultrametric_frequency_separation
 #print axioms PadicNonlinearFourier.UltrametricDEL.del_variance_O_inv_N
+
+-- Module 5: PadicNormalityAE.lean (15 audited theorems — End-to-End Theorem 1.6(a))
+#print axioms PadicNonlinearFourier.PadicNormalityAE.continuous_toZModPow
+#print axioms PadicNonlinearFourier.PadicNormalityAE.measurable_toZModPow
+#print axioms PadicNonlinearFourier.PadicNormalityAE.norm_padicChar
+#print axioms PadicNonlinearFourier.PadicNormalityAE.continuous_padicChar
+#print axioms PadicNonlinearFourier.PadicNormalityAE.measurable_padicChar
+#print axioms PadicNonlinearFourier.PadicNormalityAE.continuous_padicShiftedObs
+#print axioms PadicNonlinearFourier.PadicNormalityAE.measurable_padicShiftedObs
+#print axioms PadicNonlinearFourier.PadicNormalityAE.padicChar_lift
+#print axioms PadicNonlinearFourier.PadicNormalityAE.padicChar_mul_conj
+#print axioms PadicNonlinearFourier.PadicNormalityAE.dualFreq_norm_bounds
+#print axioms PadicNonlinearFourier.PadicNormalityAE.padicShiftedObs_fourier_expansion
+#print axioms PadicNonlinearFourier.PadicNormalityAE.padic_correlation_decay
+#print axioms PadicNonlinearFourier.PadicNormalityAE.padic_birkhoff_L2_variance_bound
+#print axioms PadicNonlinearFourier.PadicNormalityAE.padic_birkhoff_tendsto_zero_ae
+#print axioms PadicNonlinearFourier.PadicNormalityAE.padic_base_p_normal_all_cylinders_ae
