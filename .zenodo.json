@@ -1,6 +1,6 @@
 {
   "title": "Power-Law Fourier Decay, Subfield-Curve Rigidity, and Base-p Normality for Nonlinear Expanding Analytic and Rational Maps over Local Fields",
-  "description": "AMS-art manuscript, exact Hensel-lifted FFT numerical controls, and Lean 4.36.0 formalization (66 audited theorems including an end-to-end measure-theoretic proof of base-p normality on Z_p, zero sorry, standard axioms only) establishing a sharp Q_p-hyperplane dichotomy and power-law Fourier decay for Holder Gibbs measures of nonlinear expanding K-analytic Markov IFS and hyperbolic rational maps over arbitrary finite extensions K/Q_p, plus ultrametric DEL normality and Tomas-Stein restriction. Companion repository: https://github.com/FWB1997/padic-nonlinear-fourier",
+  "description": "v1.1.0 release (post-audit mathematical tightening): AMS-art manuscript, exact Hensel-lifted FFT numerical controls, and Lean 4.36.0 formalization (66 audited theorems including an end-to-end measure-theoretic proof of base-p normality on Z_p, zero sorry, standard axioms only) establishing a sharp Q_p-hyperplane dichotomy and power-law Fourier decay for Holder Gibbs measures of nonlinear expanding K-analytic Markov IFS and hyperbolic rational maps over arbitrary finite extensions K/Q_p, plus ultrametric DEL normality and Tomas-Stein restriction. Companion repository: https://github.com/FWB1997/padic-nonlinear-fourier",
   "upload_type": "software",
   "license": "MIT",
   "creators": [
